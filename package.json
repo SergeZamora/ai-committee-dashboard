@@ -1,0 +1,21 @@
+{
+  "name": "ai-committee-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A three-agent investment, SAS/AML review, and model-governance committee dashboard.",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev",
+    "check": "node --check netlify/functions/agent.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "openai": "latest"
+  },
+  "devDependencies": {
+    "netlify-cli": "latest"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

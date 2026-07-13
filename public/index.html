@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AI Committee dashboard for investment research, SAS/AML code review, and bank model governance." />
+  <title>AI Committee</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img">
+            <path d="M12 20 32 8l20 12v24L32 56 12 44Z" fill="none" stroke="currentColor" stroke-width="4"/>
+            <path d="m22 35 7 7 14-18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <strong>AI Committee</strong>
+          <span>Decision Intelligence</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">⌂</span><span>Committee overview</span>
+        </button>
+        <button class="nav-item" data-view="investor">
+          <span class="nav-icon">◈</span><span>Value investor</span>
+        </button>
+        <button class="nav-item" data-view="sas">
+          <span class="nav-icon">⌘</span><span>SAS & AML reviewer</span>
+        </button>
+        <button class="nav-item" data-view="governance">
+          <span class="nav-icon">▤</span><span>Model governance</span>
+        </button>
+        <button class="nav-item" data-view="committee">
+          <span class="nav-icon">◎</span><span>Committee room</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <span class="nav-icon">↺</span><span>Saved reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="security-chip"><span></span> Server-side API key</div>
+        <p>Human approval remains required for investment, AML, and model-risk decisions.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div>
+          <p class="eyebrow" id="pageEyebrow">COMMITTEE WORKSPACE</p>
+          <h1 id="pageTitle">Executive overview</h1>
+        </div>
+        <div class="top-actions">
+          <div class="status-pill"><span></span><b id="apiStatus">API not tested</b></div>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme">◐</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="hero-kicker">THREE SPECIALISTS. ONE DECISION LAYER.</span>
+            <h2>Challenge investments, code, and model governance from every critical angle.</h2>
+            <p>The committee combines live market research, senior SAS/AML engineering, and bank-grade model documentation in one auditable workspace.</p>
+            <div class="hero-actions">
+              <button class="primary-button" data-go="committee">Open committee room</button>
+              <button class="secondary-button" data-go="investor">Run market research</button>
+            </div>
+          </div>
+          <div class="committee-orbit" aria-label="Three-agent committee illustration">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-center">AI</div>
+            <div class="orbit-node node-one"><span>01</span><b>Investor</b></div>
+            <div class="orbit-node node-two"><span>02</span><b>SAS / AML</b></div>
+            <div class="orbit-node node-three"><span>03</span><b>Governance</b></div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span class="metric-label">Research lenses</span>
+            <strong>3</strong>
+            <small>Business, technical, governance</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Core scorecards</span>
+            <strong>15</strong>
+            <small>Risk, quality, readiness, and more</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Governance baseline</span>
+            <strong>2026</strong>
+            <small>SR 26-2 + current SS1/23</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Local report history</span>
+            <strong id="historyCount">0</strong>
+            <small>Stored in this browser</small>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">SPECIALISTS</span><h3>Your committee members</h3></div>
+        </div>
+
+        <div class="agent-grid">
+          <article class="agent-card investor-card">
+            <div class="agent-number">01</div>
+            <div class="agent-avatar">VI</div>
+            <div class="agent-title"><span>LONG-TERM FUNDAMENTALS</span><h3>Value Investor</h3></div>
+            <p>Runs current market research using Buffett-style public principles: moat, free cash flow, capital allocation, resilience, valuation, and margin of safety.</p>
+            <div class="tag-row"><span>Top 5 screen</span><span>Stock report</span><span>Risk scoring</span></div>
+            <button class="card-action" data-go="investor">Open workspace <span>→</span></button>
+          </article>
+
+          <article class="agent-card sas-card">
+            <div class="agent-number">02</div>
+            <div class="agent-avatar">SA</div>
+            <div class="agent-title"><span>SAS VIYA + AML</span><h3>SAS & AML Reviewer</h3></div>
+            <p>Debugs SAS, improves performance, identifies leakage and grain errors, and proposes AML features, typology coverage, and validation tests.</p>
+            <div class="tag-row"><span>Debugging</span><span>Optimization</span><span>Feature ideas</span></div>
+            <button class="card-action" data-go="sas">Open workspace <span>→</span></button>
+          </article>
+
+          <article class="agent-card governance-card">
+            <div class="agent-number">03</div>
+            <div class="agent-avatar">MG</div>
+            <div class="agent-title"><span>MODEL RISK MANAGEMENT</span><h3>Governance Lead</h3></div>
+            <p>Builds and reviews model-development documentation, evidence registers, validation plans, monitoring frameworks, and regulatory mappings.</p>
+            <div class="tag-row"><span>SR 26-2</span><span>SS1/23</span><span>AML controls</span></div>
+            <button class="card-action" data-go="governance">Open workspace <span>→</span></button>
+          </article>
+        </div>
+
+        <div class="notice important-notice">
+          <div class="notice-icon">!</div>
+          <div><strong>Current U.S. baseline</strong><p>SR 26-2 superseded SR 11-7 and SR 21-8 in April 2026. The governance agent preserves legacy mapping but assesses against current guidance.</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-investor">
+        <div class="workspace-grid">
+          <div class="control-panel">
+            <div class="panel-heading">
+              <div class="agent-avatar small">VI</div>
+              <div><span class="eyebrow">AGENT 01</span><h2>Value Investor</h2></div>
+            </div>
+            <div class="mode-tabs" role="tablist">
+              <button class="mode-tab active" data-invest-mode="market_scan">Top 5 market screen</button>
+              <button class="mode-tab" data-invest-mode="stock_report">Full stock report</button>
+            </div>
+
+            <label class="field-label" for="investInput">Research request</label>
+            <textarea id="investInput" class="large-input" placeholder="Example: Find five high-quality global stocks with durable moats, strong free cash flow, sensible valuation, and a 5+ year investment horizon."></textarea>
+
+            <div class="two-fields">
+              <div><label class="field-label" for="investUniverse">Universe</label><select id="investUniverse"><option>US and Europe</option><option>United States</option><option>Europe</option><option>Global developed markets</option><option>Global including emerging markets</option></select></div>
+              <div><label class="field-label" for="investHorizon">Horizon</label><select id="investHorizon"><option>5+ years</option><option>3–5 years</option><option>1–3 years</option></select></div>
+            </div>
+
+            <details class="advanced-box">
+              <summary>Research preferences</summary>
+              <label class="field-label" for="investContext">Optional constraints</label>
+              <textarea id="investContext" placeholder="Sectors to avoid, currency preference, market-cap range, valuation limits, dividend preference…"></textarea>
+            </details>
+
+            <button class="primary-button full" id="runInvestor">Run live research <span>↗</span></button>
+            <button class="sample-button" data-sample="investor">Load example request</button>
+            <p class="form-note">General research only. Scores are analytical estimates, not guarantees or personalized advice.</p>
+          </div>
+          <div class="result-panel" id="investorResult">
+            <div class="empty-state"><div class="empty-icon">◈</div><h3>Ready for market research</h3><p>Run a top-five screen or request a full report on a ticker or company.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-sas">
+        <div class="workspace-grid">
+          <div class="control-panel">
+            <div class="panel-heading">
+              <div class="agent-avatar small">SA</div>
+              <div><span class="eyebrow">AGENT 02</span><h2>SAS & AML Reviewer</h2></div>
+            </div>
+
+            <label class="field-label" for="sasInput">Paste SAS code or describe the problem</label>
+            <textarea id="sasInput" class="code-input" spellcheck="false" placeholder="Paste your SAS macro, DATA step, PROC SQL, CAS code, log errors, or AML feature logic here…"></textarea>
+
+            <div class="file-drop" id="sasDrop">
+              <input type="file" id="sasFile" accept=".sas,.txt,.log,.csv" hidden />
+              <div class="drop-icon">⇧</div>
+              <div><strong>Drop a .sas or .log file here</strong><span>or click to browse — text files only</span></div>
+              <button type="button" class="mini-button" id="browseSas">Browse</button>
+            </div>
+            <div class="file-chip hidden" id="sasFileChip"></div>
+
+            <label class="field-label" for="sasContext">Pipeline context</label>
+            <textarea id="sasContext" placeholder="Example: One row per alerted party/month. Run date is first day of month. History must exclude current-month targets. Data runs in SAS Viya CAS."></textarea>
+
+            <div class="check-row">
+              <label><input type="checkbox" id="focusLeakage" checked /> Leakage and temporal alignment</label>
+              <label><input type="checkbox" id="focusPerformance" checked /> Performance and CAS efficiency</label>
+              <label><input type="checkbox" id="focusFeatures" checked /> AML feature opportunities</label>
+            </div>
+
+            <button class="primary-button full" id="runSas">Review SAS / AML logic <span>⌘</span></button>
+            <button class="sample-button" data-sample="sas">Load example code</button>
+            <p class="form-note">Remove credentials, production data, client identifiers, and personal data before submitting.</p>
+          </div>
+          <div class="result-panel" id="sasResult">
+            <div class="empty-state"><div class="empty-icon">⌘</div><h3>Senior SAS review workspace</h3><p>Submit code, logs, or architecture notes for a prioritized technical and AML review.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-governance">
+        <div class="workspace-grid">
+          <div class="control-panel">
+            <div class="panel-heading">
+              <div class="agent-avatar small">MG</div>
+              <div><span class="eyebrow">AGENT 03</span><h2>Model Governance Lead</h2></div>
+            </div>
+
+            <div class="mode-tabs">
+              <button class="mode-tab active" data-gov-mode="create">Create documentation</button>
+              <button class="mode-tab" data-gov-mode="review">Gap assessment</button>
+            </div>
+
+            <label class="field-label" for="govInput">Model material</label>
+            <textarea id="govInput" class="large-input" placeholder="Describe the model, purpose, population, data, features, target, methodology, validation results, implementation, monitoring, and known limitations. You can also paste an existing section for review."></textarea>
+
+            <div class="two-fields">
+              <div><label class="field-label" for="govModelType">Model type</label><select id="govModelType"><option>AML transaction monitoring</option><option>AML alert prioritization</option><option>Credit risk</option><option>Fraud detection</option><option>General machine learning</option><option>Statistical model</option></select></div>
+              <div><label class="field-label" for="govJurisdiction">Primary framework</label><select id="govJurisdiction"><option>US + UK crosswalk</option><option>United States</option><option>United Kingdom</option><option>European Union</option><option>Global baseline</option></select></div>
+            </div>
+
+            <label class="field-label" for="govContext">Evidence and constraints</label>
+            <textarea id="govContext" placeholder="Available datasets, approvals, model tier, validation status, expected audience, document format, gaps already known…"></textarea>
+
+            <div class="standards-list">
+              <div><span class="standard-dot current"></span><b>SR 26-2</b><small>Current U.S. revised guidance</small></div>
+              <div><span class="standard-dot"></span><b>Legacy SR 11-7</b><small>Cross-reference mapping</small></div>
+              <div><span class="standard-dot current"></span><b>PRA SS1/23</b><small>Five-principle structure</small></div>
+              <div><span class="standard-dot"></span><b>ECB / EBA</b><small>Applied when relevant</small></div>
+            </div>
+
+            <button class="primary-button full" id="runGovernance">Generate governance report <span>▤</span></button>
+            <button class="sample-button" data-sample="governance">Load AML model example</button>
+            <p class="form-note">The agent assesses documentation evidence; it does not certify regulatory compliance.</p>
+          </div>
+          <div class="result-panel" id="governanceResult">
+            <div class="empty-state"><div class="empty-icon">▤</div><h3>Documentation and validation readiness</h3><p>Create a development document or review an existing model pack against current expectations.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-committee">
+        <div class="committee-header">
+          <div><span class="eyebrow">MULTI-AGENT REVIEW</span><h2>Committee room</h2><p>Submit one decision or project. Every specialist challenges it through a different lens.</p></div>
+          <div class="quorum"><span></span>3-agent quorum</div>
+        </div>
+
+        <div class="committee-input-card">
+          <label class="field-label" for="committeeInput">Decision, proposal, model, or question</label>
+          <textarea id="committeeInput" class="large-input" placeholder="Example: We plan to replace eight cash AML scenarios with one gradient-boosting model. Review the business case, SAS/AML implementation risks, and model-governance requirements before approval."></textarea>
+          <label class="field-label" for="committeeContext">Supporting context</label>
+          <textarea id="committeeContext" placeholder="Paste key facts, code excerpts, model results, constraints, timelines, costs, or governance status…"></textarea>
+          <div class="committee-controls">
+            <div class="agent-toggle active" data-agent-toggle="investor"><span>01</span>Investor lens</div>
+            <div class="agent-toggle active" data-agent-toggle="sas"><span>02</span>SAS / AML lens</div>
+            <div class="agent-toggle active" data-agent-toggle="governance"><span>03</span>Governance lens</div>
+            <button class="primary-button" id="runCommittee">Convene committee</button>
+          </div>
+        </div>
+
+        <div class="committee-results" id="committeeResults">
+          <div class="empty-state wide"><div class="empty-icon">◎</div><h3>No committee session yet</h3><p>The selected agents will run in parallel and return separate reports and scorecards.</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="history-header">
+          <div><span class="eyebrow">LOCAL WORKSPACE</span><h2>Saved reports</h2><p>Reports are stored in this browser only.</p></div>
+          <button class="danger-button" id="clearHistory">Clear history</button>
+        </div>
+        <div class="history-grid" id="historyGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
